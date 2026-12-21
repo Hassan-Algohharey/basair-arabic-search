@@ -1,0 +1,102 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "io.github.hassan-algohharey",
+    "module": "basair-arabic-search",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14.6"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "basair-arabic-search-0.1.0.jar",
+          "url": "basair-arabic-search-0.1.0.jar",
+          "size": 20962,
+          "sha512": "9d6873f62ed1b6686ef60375beefa0bc5a47f1855c3454cb456c4d84d5cc4aeaba8fefe315d00023ba519972b401d23dcf3e167de73f2a85ca8f21c67bdd8a20",
+          "sha256": "8b6c39537cd8606a0fe6c70c8ca41e62637acf13fe68679b08a5c36c5750c37a",
+          "sha1": "d7597feaff20a0454c3ef17c64d714a985936c5b",
+          "md5": "d320b8c68e62e2566c4676efdbafc2d6"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "basair-arabic-search-0.1.0.jar",
+          "url": "basair-arabic-search-0.1.0.jar",
+          "size": 20962,
+          "sha512": "9d6873f62ed1b6686ef60375beefa0bc5a47f1855c3454cb456c4d84d5cc4aeaba8fefe315d00023ba519972b401d23dcf3e167de73f2a85ca8f21c67bdd8a20",
+          "sha256": "8b6c39537cd8606a0fe6c70c8ca41e62637acf13fe68679b08a5c36c5750c37a",
+          "sha1": "d7597feaff20a0454c3ef17c64d714a985936c5b",
+          "md5": "d320b8c68e62e2566c4676efdbafc2d6"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "basair-arabic-search-0.1.0-sources.jar",
+          "url": "basair-arabic-search-0.1.0-sources.jar",
+          "size": 4656,
+          "sha512": "ee70ca2e36f7fe6711bb5153500ba842436d1712a0517b17e3c00afca9cedf006fcb0443215d4f1fc156363009a70d867f78cf278c579afbc95ae8a6180e784d",
+          "sha256": "be4508b6112c204dbc84da54a7c21f208441e43610cbcfe2dc35fbe4792749bd",
+          "sha1": "4705f205042d6975f0154d990a3804c02b854a6f",
+          "md5": "b2e11e0fadf2ca5e82005f68f6f46059"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Basair Arabic Search · Kotlin, Java &amp; Android</title>
+  <meta name="description" content="Try Arabic search with and without diacritics. Install Basair, an offline Kotlin and Java search library for Android and the JVM.">
+  <meta name="theme-color" content="#f8f7f1">
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./demo.mjs"></script>
+</head>
+<body>
+  <header>
+    <div class="brand" dir="ltr"><img src="./icon.svg" alt="" width="38" height="38"><strong>Basair</strong><span>بصائر</span></div>
+    <nav>
+      <a href="https://github.com/Hassan-Algohharey/basair-arabic-search/blob/main/README.md" data-ar="التوثيق" id="docs">Docs</a>
+      <a href="https://github.com/Hassan-Algohharey/basair-arabic-search" dir="ltr">GitHub ↗</a>
+      <button id="language" type="button" data-ar="English">العربية</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="intro">
+        <div class="kicker" dir="ltr">KOTLIN &nbsp; / &nbsp; JAVA &nbsp; / &nbsp; ANDROID</div>
+        <h1><span data-ar="بحث عربي">Arabic search</span><br><em data-ar="حتى بلا تشكيل">with or without</em><br><span data-ar="" class="last">diacritics.</span></h1>
+        <p data-ar="اكتب «دفتر 120» وهتلاقي «دَفْتَر ١٢٠» من غير ما تغيّر النص الأصلي. مكتبة خفيفة بتشتغل على جهازك من غير إنترنت.">Find “دَفْتَر ١٢٠” when someone types “دفتر 120”. Match spelling and digit variants offline, then display the original text.</p>
+        <div class="actions">
+          <a href="#install" class="cta"><span data-ar="التثبيت باستخدام Gradle">Install with Gradle</span> ↓</a>
+          <a href="https://github.com/Hassan-Algohharey/basair-arabic-search/tree/main/example" data-ar="مثال Kotlin ↗">Kotlin example ↗</a>
+        </div>
+      </div>
+      <div class="demo">
+        <div class="demo-title"><label for="query" data-ar="جرّب البحث في الأدوات المكتبية">Try the stationery catalog</label>
+        <small data-ar="تجربة محلية">Local demo</small></div>
+        <div class="input-wrap" dir="rtl">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="query" type="search" value="دفتر 120" placeholder="اكتب كلمة…" maxlength="150" autocomplete="off" lang="ar">
+        </div>
+        <div class="presets"><span data-ar="جرّب">Try</span>
+          <button lang="ar" dir="rtl">دفتر 120</button><button lang="ar" dir="rtl">ازرق</button><button lang="ar" dir="rtl">اقلام</button><button lang="ar" dir="rtl">۸۰</button>
+        </div>
+        <div class="modes">
+          <button type="button" id="smart" aria-pressed="true"><span data-ar="بصائر">Basair</span> <b></b></button>
+          <button type="button" id="literal" aria-pressed="false"><span data-ar="بحث حرفي">Literal</span> <b></b></button>
+        </div>
+        <ul id="results" aria-live="polite" aria-atomic="true"></ul>
+        <small data-ar="محاكاة لوضع TEXT بلغة JavaScript. بحثك مش بيخرج من المتصفح.">JavaScript preview of TEXT mode. Your query stays in this browser.</small>
+      </div>
+    </section>
+    <section id="install">
+      <div class="kicker" dir="ltr">v0.1.0 &nbsp; / &nbsp; MIT</div>
+      <h2 data-ar="التثبيت باستخدام Gradle">Install with Gradle</h2>
+      <p data-ar="أضف مستودع Maven المستضاف على GitHub Pages لقائمة المستودعات الحالية، ثم أضف المكتبة إلى وحدة التطبيق. احتفظ بأي مستودعات أخرى زي google().">Add the GitHub Pages Maven repository to your existing repositories, then add the dependency to your module. Keep other repositories such as <code>google()</code>.</p>
+      <div class="snippet" dir="ltr">
+        <div>settings.gradle.kts <button data-ar="نسخ" class="copy">Copy</button></div>
+        <pre><code>dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+        maven("https://hassan-algohharey.github.io/basair-arabic-search/maven/") {
+            content { includeGroup("io.github.hassan-algohharey") }
+        }
+    }
+}</code></pre>
+      </div>
+      <div class="snippet" dir="ltr">
+        <div>build.gradle.kts <button data-ar="نسخ" class="copy">Copy</button></div>
+        <pre><code>dependencies {
+    implementation("io.github.hassan-algohharey:basair-arabic-search:0.1.0")
+}</code></pre>
+      </div>
+      <div class="snippet" dir="ltr">
+        <div>Search.kt <button data-ar="نسخ" class="copy">Copy</button></div>
+        <pre><code>import io.github.hassanalgohharey.basair.search.ArabicSearchIndex
+
+fun main() {
+    val titles = listOf("دَفْتَر أَزْرَق ١٢٠ صفحة", "قَلَم أَزْرَق")
+    val index = ArabicSearchIndex(titles) { it }
+    println(index.search("دفتر 120"))
+}</code></pre>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="https://github.com/Hassan-Algohharey/basair-arabic-search/releases/tag/v0.1.0" data-ar="تحميل JAR ↗">Download JAR ↗</a>
+    <a href="https://github.com/Hassan-Algohharey/basair-arabic-search/issues/new" data-ar="إرسال ملاحظة ↗">Report a search issue ↗</a>
+    <a href="https://github.com/Hassan-Algohharey/basair-arabic-search/blob/main/LICENSE" data-ar="ترخيص MIT ↗">MIT license ↗</a>
+  </footer>
+</body>
+</html>
