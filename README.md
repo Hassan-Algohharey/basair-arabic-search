@@ -1,6 +1,6 @@
 # Basair Arabic Search
 
-[العربية](README.ar.md) · [Download v0.1.0](https://github.com/Hassan-Algohharey/basair-arabic-search/releases/tag/v0.1.0) · [Build and tests](https://github.com/Hassan-Algohharey/basair-arabic-search/actions/workflows/ci.yml)
+[العربية](README.ar.md) · [Try the demo](https://hassan-algohharey.github.io/basair-arabic-search/) · [Install](#install) · [Kotlin example](example/) · [Build and tests](https://github.com/Hassan-Algohharey/basair-arabic-search/actions/workflows/ci.yml)
 
 Search Arabic text on the JVM or Android while keeping the original spelling for display. A query such as **نجوم اطلس** finds **أَطْلَس النُّجُوم** even with different word order, diacritics and alef forms.
 
@@ -33,6 +33,31 @@ Java callers can use `ArabicSearch.normalizeArabic("أَدَب ٤")` and `new Ar
 
 ## Install
 
+### Gradle
+
+Basair is published in a public Maven repository on GitHub Pages. In `settings.gradle.kts`, add its repository to your existing block. Keep any other repositories your app needs, such as `google()` on Android.
+
+```kotlin
+dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+        maven("https://hassan-algohharey.github.io/basair-arabic-search/maven/") {
+            content { includeGroup("io.github.hassan-algohharey") }
+        }
+    }
+}
+```
+
+In your module’s `build.gradle.kts`, add the dependency.
+
+```kotlin
+dependencies {
+    implementation("io.github.hassan-algohharey:basair-arabic-search:0.1.0")
+}
+```
+
+### Standalone JAR
+
 Download the [library JAR](https://github.com/Hassan-Algohharey/basair-arabic-search/releases/download/v0.1.0/basair-arabic-search-0.1.0.jar) to your module's `libs/` directory. In `build.gradle.kts` with Maven Central configured, add the following dependencies. Kotlin projects that already provide a compatible standard library can omit the second line.
 
 ```kotlin
@@ -42,16 +67,19 @@ dependencies {
 }
 ```
 
+### Run a sample or build from source
+
 The library targets Java 8 bytecode. Building the project uses JDK 17 and the included Gradle wrapper. Windows users can run `.\gradlew.bat` in place of `./gradlew`.
 
 ```sh
 git clone https://github.com/Hassan-Algohharey/basair-arabic-search.git
 cd basair-arabic-search
+./gradlew -p example run
 ./gradlew build
 ./gradlew publishToMavenLocal
 ```
 
-The last command installs the library and sources locally. In a consuming project with `mavenLocal()` and `mavenCentral()` enabled, use `implementation("io.github.hassan-algohharey:basair-arabic-search:0.1.0")` instead of the JAR. These coordinates are for local publication.
+The [catalog example](example/src/main/kotlin/Catalog.kt) downloads the released library, runs four checks, and searches the in-stock items. Try `./gradlew -p example run --args="ازرق"` to match a notebook and a pen. The final two commands build the source and optionally install it to your local Maven repository.
 
 ## Search behavior
 
@@ -85,3 +113,5 @@ check(book.search("٤").isEmpty())
 Adapted from [Basair at 880e30e](https://github.com/Hassan-Algohharey/basair/tree/880e30ea8ea9a6a3afcdea768d378f1dbcaf613e/app/src/main/java/com/algohary/basair) using the matching rules in `BookTextSearch.kt`, `MediaScreen.kt`, `Catalog.kt` and `QuranRepository.kt`. The library is independent of the app. Its [MIT license](LICENSE) covers this library's code. The Gradle wrapper retains its upstream license. Original book files and app content remain outside this distribution.
 
 For a search bug, include a short, shareable input, the mode, the query and expected results. Contributions should include a regression test. Run `./gradlew build` before submitting a change.
+
+Using Basair in an app? [Share a use case or a search problem](https://github.com/Hassan-Algohharey/basair-arabic-search/issues/new). A short description of what you searched and how it worked helps guide development. Only include examples you can share publicly.

@@ -22,3 +22,7 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v6
       - run: ./gradlew build --no-daemon
+      - name: Verify the public Gradle dependency from the standalone sample
+        run: ./gradlew -p example run --no-daemon
+      - name: Test the browser demo
+        run: node --test distribution/demo.test.mjs

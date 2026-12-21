@@ -1,6 +1,6 @@
 # محرك بحث بصائر العربي
 
-[English](README.md) · [تحميل الإصدار 0.1.0](https://github.com/Hassan-Algohharey/basair-arabic-search/releases/tag/v0.1.0) · [نتائج الاختبارات](https://github.com/Hassan-Algohharey/basair-arabic-search/actions/workflows/ci.yml)
+[English](README.md) · [جرّب البحث مباشرة](https://hassan-algohharey.github.io/basair-arabic-search/?lang=ar) · [التثبيت](#التثبيت) · [مثال Kotlin](example/) · [نتائج الاختبارات](https://github.com/Hassan-Algohharey/basair-arabic-search/actions/workflows/ci.yml)
 
 مكتبة للبحث في النصوص العربية بتطبيقات Kotlin وJava وأندرويد. لو كتبت **نجوم اطلس** هتلاقي **أَطْلَس النُّجُوم** بالتشكيل الأصلي، حتى لو اختلف ترتيب الكلمات أو شكل الألف.
 
@@ -31,6 +31,31 @@ val hits = catalog.search("سامي هندسة", limit = 10) { it.available }
 
 ## التثبيت
 
+### عبر Gradle
+
+المكتبة منشورة في مستودع Maven عام على GitHub Pages. أضف المستودع داخل القسم الموجود في `settings.gradle.kts`، واحتفظ بأي مستودعات تانية محتاجها مشروعك زي `google()` في أندرويد.
+
+```kotlin
+dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+        maven("https://hassan-algohharey.github.io/basair-arabic-search/maven/") {
+            content { includeGroup("io.github.hassan-algohharey") }
+        }
+    }
+}
+```
+
+أضف المكتبة في ملف `build.gradle.kts` الخاص بوحدة التطبيق.
+
+```kotlin
+dependencies {
+    implementation("io.github.hassan-algohharey:basair-arabic-search:0.1.0")
+}
+```
+
+### باستخدام ملف JAR
+
 نزّل [ملف المكتبة JAR](https://github.com/Hassan-Algohharey/basair-arabic-search/releases/download/v0.1.0/basair-arabic-search-0.1.0.jar) في مجلد `libs/` داخل وحدة التطبيق. اتأكد من تفعيل Maven Central وأضف الآتي لملف `build.gradle.kts`. لو مشروعك فيه مكتبة Kotlin القياسية بإصدار متوافق، يكفي السطر الأول داخل `dependencies`.
 
 ```kotlin
@@ -40,16 +65,19 @@ dependencies {
 }
 ```
 
+### تشغيل المثال أو بناء المكتبة من المصدر
+
 المكتبة بتنتج ملفات متوافقة مع Java 8. لبنائها من المصدر استخدم JDK 17. على ويندوز استبدل `./gradlew` بالأمر `.\gradlew.bat`.
 
 ```sh
 git clone https://github.com/Hassan-Algohharey/basair-arabic-search.git
 cd basair-arabic-search
+./gradlew -p example run
 ./gradlew build
 ./gradlew publishToMavenLocal
 ```
 
-آخر أمر بيثبّت المكتبة محليًا. لو فعّلت `mavenLocal()` و`mavenCentral()` في المشروع المستهلك تقدر تستخدم `implementation("io.github.hassan-algohharey:basair-arabic-search:0.1.0")` بدل ملف JAR.
+[مثال المنتجات](example/src/main/kotlin/Catalog.kt) بينزّل الإصدار المنشور وبيشغّل أربع اختبارات ويبحث في المنتجات المتاحة. جرّب `./gradlew -p example run --args="ازرق"` عشان تلاقي دفتر وقلم. آخر أمرين لبناء المكتبة من المصدر وتثبيتها محليًا بشكل اختياري.
 
 ## أوضاع البحث
 
@@ -81,3 +109,5 @@ check(book.search("٤").isEmpty())
 المكتبة مستخرجة من [محرك البحث في بصائر](https://github.com/Hassan-Algohharey/basair/tree/880e30ea8ea9a6a3afcdea768d378f1dbcaf613e/app/src/main/java/com/algohary/basair) ومستقلة عن التطبيق. [ترخيص MIT](LICENSE) خاص بكود المكتبة، والكتب والمحتويات الأصلية خارج التوزيعة. أداة Gradle بتحتفظ بترخيصها الأصلي.
 
 لو لقيت مشكلة في البحث، ابعت مثال قصير ينفع نشره مع وضع البحث والكلمات والنتيجة المتوقعة. عند المساهمة بتعديل، ضيف اختبار للحالة وشغّل `./gradlew build`.
+
+لو استخدمت المكتبة في تطبيقك، [شاركنا تجربتك](https://github.com/Hassan-Algohharey/basair-arabic-search/issues/new). يكفي وصف قصير للي بحثت عنه والنتيجة اللي ظهرت. استخدم أمثلة ينفع نشرها علنًا.
